@@ -40,7 +40,7 @@
     <img class="me" src="./images/tami-deweese.jpg" width="1300" height="1681" alt="Tami DeWeese smiling in an ivory jacket">
     <div class="intro">
       <h1>I’m not a programmer. <span>I built these anyway.</span></h1>
-      <p>I’ve spent the past couple of years developing my AI fluency beyond foundational understanding. I plan, build and launch my own AI projects to keep learning and stay sharp.</p>
+      <p>After 20+ years in enterprise leadership, I wanted to learn AI by building with it. These are my own projects, and each one taught me something new.</p>
     </div>
   </header>
 
@@ -56,7 +56,7 @@
 
     <section id="hood" class="hood">
       <h2>Under the hood</h2>
-      <p class="dek">I designed this ETL workflow to turn PDF score sheets and team rosters into clean data for ScoreCardMAG. AI reads the scans, and nothing goes live without my approval.</p>
+      <p class="dek">For ScoreCardMAG 2.0, I designed this ETL workflow to turn PDF score sheets and team rosters into clean data. AI reads the scans, and nothing goes live without my approval.</p>
       <div class="proof">
         <figure><h3>The PDF score sheets I start <br>with vary in readability</h3><img src="./images/score-sheet.jpg" width="743" height="388" loading="lazy" alt="A skewed, faint scan of a gymnastics score table"><figcaption>A score sheet might be a picture taken with a mobile phone</figcaption></figure>
         <figure><h3>Errors a typical <br>PDF parser makes</h3><table class="parser"><thead><tr><th scope="col">Diff.</th><th scope="col">Exec.</th><th scope="col">E1</th><th scope="col">E2</th><th scope="col">ND</th><th scope="col">SB</th><th scope="col">Score</th></tr></thead><tbody><tr><td class="err">4.1</td><td class="err">1400</td><td>2.7</td><td class="err">2 5</td><td></td><td></td><td>12.100</td></tr><tr><td class="err">4 7</td><td class="err">7 200</td><td class="err">29</td><td class="err">2 7</td><td class="err">01</td><td></td><td class="err">11 800</td></tr><tr><td class="err">50</td><td>7.950</td><td class="err">22</td><td class="err">19</td><td class="err">01</td><td></td><td class="err">12 850</td></tr><tr><td class="err">50</td><td class="err">8800</td><td>1.1</td><td class="err">1 3</td><td class="err">01</td><td></td><td class="err">13 700</td></tr></tbody></table><figcaption>Example of common errors, shown in red</figcaption></figure>
@@ -77,7 +77,7 @@
 
     <section class="folio" aria-label="More of my work">
       <a href="https://2dewenterprises.com/" target="_blank" rel="noopener"><img src="./images/portfolio-site.jpg" width="1089" height="572" loading="lazy" alt=""><span>2dewenterprises.com</span></a>
-      <p>This site started with my resume, which I turned into a web page using ChatGPT’s Sites feature. It now includes some of my AI builds.</p>
+      <p>This site covers my career at companies like Samsung and Verizon Business, plus some of my AI builds.</p>
     </section>
 
     <section id="tools" class="tools">
@@ -91,7 +91,7 @@
       <ol class="cards">
         <li class=""><h3><span>1</span> ChatGPT and Codex</h3><p class="sub">My friendly IT guide behind every build</p><div class="story"><p>ChatGPT writes my Python and SQL. It also walks me through tools I’ve never used, step by step and often one screenshot at a time.</p><p>Once I’m comfortable with the plan, Codex takes action for me. I approve each step, so I can stop it if it’s heading the wrong way. Codex also runs my roster collection and other tasks on a schedule, so I don’t have to check manually.</p></div></li>
         <li class=""><h3><span>2</span> Lovable</h3><p class="sub">From idea to working site</p><div class="story"><p>Free credits got me to try Lovable, and I was hooked. I’ve built several sites with it since.</p><p>For ScoreCardMAG, I made an early decision to use Lovable only as the front end and keep the data in my own Supabase account. As a beginner, I had to plan more, but now I can redesign the site, or even change platforms, without rebuilding my database. I learned to plan before I prompt, because credits go quickly when you don’t.</p></div></li>
-        <li class="wide"><h3><span>3</span> Supabase</h3><p class="sub">The database behind the scores</p><div class="story"><p>My first version loaded scores straight into tables. It proved the idea, but it wouldn’t scale, so I redesigned how the data moves. Score data lands in staging, where it’s validated and reviewed. Nothing reaches the production tables until I approve it.</p><p>Having clean, organized production tables makes deep analytics possible. I decide what I want to learn from the data, ChatGPT and Codex write the SQL, and I get answers much faster than I could in Excel. I’ve also learned that how a query is saved matters. A <strong>standard view</strong> runs fresh each time, so it’s always current. A <strong>materialized view</strong> stores the results, so it loads faster but has to be refreshed.</p><p>My biggest lesson was the value of data modeling: build a solid foundation first, then add features.</p></div></li>
+        <li class="wide"><h3><span>3</span> Supabase</h3><p class="sub">The database behind the scores</p><div class="story"><p>My first version loaded scores straight into tables. It proved the idea, but it wouldn’t scale, so I redesigned how the data moves for version 2.0. Score data lands in staging, where it’s validated and reviewed. Nothing reaches the production tables until I approve it.</p><p>Having clean, organized production tables makes deep analytics possible. I decide what I want to learn from the data, ChatGPT and Codex write the SQL, and I get answers much faster than I could in Excel. I’ve also learned that how a query is saved matters. A <strong>standard view</strong> runs fresh each time, so it’s always current. A <strong>materialized view</strong> stores the results, so it loads faster but has to be refreshed.</p><p>My biggest lesson was the value of data modeling: build a solid foundation first, then add features.</p></div></li>
         <li class=""><h3><span>4</span> GitHub</h3><p class="sub">From safety net to everyday tool</p><div class="story"><p>Late one night, I deleted the wrong Lovable project. Because the code was synced to GitHub, my site was live again within an hour. That pushed me to learn how GitHub really works. Now I can change my app without spending Lovable credits, and this website is my newest lesson: it’s hosted free on GitHub Pages.</p><dl><div><dt>Branch</dt><dd>A separate copy where I can make changes safely</dd></div><div><dt>Commit</dt><dd>A saved snapshot of my changes</dd></div><div><dt>Push</dt><dd>Sends my commits up to GitHub</dd></div><div><dt>Pull request</dt><dd>A request to merge my changes, with a chance to review them first</dd></div></dl></div></li>
         <li class=""><h3><span>5</span> Azure OCR</h3><p class="sub">For scans other tools couldn’t read</p><div class="story"><p>Some PDF score sheets arrive crooked and faint, and my initial attempts to pull scores from them let small errors through. A misplaced decimal is enough to ruin a score. At a Samsung alumni event, a former colleague suggested Azure. I’d assumed it was only for large enterprises, but I signed up as an individual, and setting up my storage account and access roles was easy.</p><p>With Azure’s Document Intelligence and Content Understanding tools, I can now extract text and tables from scanned score sheets using <strong>optical character recognition (OCR)</strong>. Digital PDFs don’t need it, so they go through a standard extraction step. Both end up in the same format and are validated before they reach Supabase.</p></div></li>
       </ol>
@@ -119,7 +119,6 @@
   <footer>
     <img class="sign" src="./images/signature.svg" width="770" height="497" loading="lazy" alt="Tami">
     <a class="connect" href="https://www.linkedin.com/in/tamideweese/" target="_blank" rel="noopener">Connect with me on LinkedIn</a>
-    <p>I’m looking for my next role in AI program management or AI deployment. Let’s talk.</p>
     <p>Yes, I built the site you’re reading. It’s my last AI project of 2026, made with Claude and GitHub Pages.</p>
   </footer>
 
