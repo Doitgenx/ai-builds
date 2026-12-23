@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I’m not a programmer. I built these anyway. | Tami DeWeese</title>
+  <meta name="description" content="The sites I built, the data pipeline behind them, my top 5 tools for building with AI in 2026, and my AI Knowledge Nuggets.">
+
+  <!-- Link preview for LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="I’m not a programmer. I built these anyway.">
+  <meta property="og:description" content="The sites I built, the data pipeline behind them, my top 5 tools for building with AI in 2026, and my AI Knowledge Nuggets.">
+  <meta property="og:url" content="https://doitgenx.github.io/ai-builds/">
+  <meta property="og:image" content="https://doitgenx.github.io/ai-builds/images/link-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tami DeWeese beside the headline: I’m not a programmer. I built these anyway.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="./images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Newsreader:wght@400;500&family=Public+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="./styles.css?v=2">
+  <script src="./script.js"></script>
+</head>
+<body>
+  <a class="skip" href="#built">Skip to content</a>
+
+  <header class="hero">
+    <div class="nav">
+      <span class="name">Tami DeWeese</span>
+      <nav aria-label="Page sections">
+        <a href="#built">What I built</a>
+        <a href="#hood">Under the hood</a>
+        <a href="#tools">Top 5 tools</a>
+        <a href="#nuggets">Nuggets</a>
+      </nav>
+    </div>
+    <img class="me" src="./images/tami-deweese.jpg" width="1300" height="1681" alt="Tami DeWeese smiling in an ivory jacket">
+    <div class="intro">
+      <h1>I’m not a programmer. <span>I built these anyway.</span></h1>
+      <p>After 20+ years in enterprise leadership, I wanted to learn AI by building with it. These are my own projects, and each one taught me something new.</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="built" class="score">
+      <div class="panel">
+        <h2><img src="./images/scorecardmag-logo.png" width="1100" height="153" alt="ScoreCardMAG"></h2>
+        <p>Look up and compare men’s college gymnastics scores without digging through PDFs.</p>
+        <a class="vault" href="https://vaultlookup.madewithremy.com/" target="_blank" rel="noopener"><img src="./images/vault-lookup.jpg" width="1200" height="630" alt=""><span>Vault Lookup</span> helps explain the vault behind the score. I made it with Remy and added it to the ScoreCardMAG site.</a>
+      </div>
+      <figure class="app"><img src="./images/scorecardmag-app.jpg" width="1030" height="730" alt="The ScoreCardMAG home screen, showing a grid of NCAA men’s gymnastics teams"><figcaption>This is the 1.0 MVP, covering the 2026 season. Version 2.0 is in progress.</figcaption></figure>
+    </section>
+
+    <section id="hood" class="hood">
+      <h2>Under the hood</h2>
+      <p class="dek">For ScoreCardMAG 2.0, I designed this ETL workflow to turn PDF score sheets and team rosters into clean data. AI reads the scans, and nothing goes live without my approval.</p>
+      <div class="proof">
+        <figure><h3>The PDF score sheets I start <br>with vary in readability</h3><img src="./images/score-sheet.jpg" width="743" height="388" loading="lazy" alt="A skewed, faint scan of a gymnastics score table"><figcaption>A score sheet might be a picture taken with a mobile phone</figcaption></figure>
+        <figure><h3>Errors a typical <br>PDF parser makes</h3><table class="parser"><thead><tr><th scope="col">Diff.</th><th scope="col">Exec.</th><th scope="col">E1</th><th scope="col">E2</th><th scope="col">ND</th><th scope="col">SB</th><th scope="col">Score</th></tr></thead><tbody><tr><td class="err">4.1</td><td class="err">1400</td><td>2.7</td><td class="err">2 5</td><td></td><td></td><td>12.100</td></tr><tr><td class="err">4 7</td><td class="err">7 200</td><td class="err">29</td><td class="err">2 7</td><td class="err">01</td><td></td><td class="err">11 800</td></tr><tr><td class="err">50</td><td>7.950</td><td class="err">22</td><td class="err">19</td><td class="err">01</td><td></td><td class="err">12 850</td></tr><tr><td class="err">50</td><td class="err">8800</td><td>1.1</td><td class="err">1 3</td><td class="err">01</td><td></td><td class="err">13 700</td></tr></tbody></table><figcaption>Example of common errors, shown in red</figcaption></figure>
+        <figure><h3>The same scores <br>in my CSV format</h3><table><thead><tr><th scope="col">event</th><th scope="col">score_type</th><th scope="col">score</th></tr></thead><tbody><tr><td>FX</td><td>D</td><td>4.7</td></tr><tr><td>FX</td><td>E</td><td>7.4</td></tr><tr><td>FX</td><td>Final</td><td>12.1</td></tr><tr><td>FX</td><td>D</td><td>4.7</td></tr><tr><td>FX</td><td>E</td><td>7.2</td></tr><tr><td>FX</td><td>ND</td><td>0.1</td></tr><tr><td>FX</td><td>Final</td><td>11.8</td></tr></tbody></table><figcaption>One value per row, ready for staging</figcaption></figure>
+      </div>
+      <p class="swipe">Swipe sideways to follow the workflow</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Workflow diagram"><div class="fit"><div class="diagram">
+        <p class="span">ETL pipeline</p>
+        <div class="stage st1"><h3>Sources</h3><ul><li class="node a1"><strong>Digital PDFs</strong><span>Text-based score sheets</span></li><li class="node a2"><strong>Scanned PDFs</strong><span>Image-based score sheets</span></li><li class="node a3"><strong>Team websites</strong><span>Official NCAA rosters</span></li></ul></div>
+        <div class="stage st2 etl"><h3>Extract</h3><ul><li class="node b1"><strong>Native PDF extraction</strong><span>Extract readable text</span></li><li class="node b2 ai"><strong>Azure Document Intelligence (OCR)</strong><span>Extract text and tables</span></li><li class="node b3"><strong>Python roster collector</strong><span>Scheduled via Codex</span></li></ul></div>
+        <div class="stage st3 etl"><h3>Transform</h3><ul><li class="node c1"><strong>Score data</strong><span>Parse, format and validate<br>Standardized score CSVs</span></li><li class="node c2"><strong>Roster data</strong><span>Structure and match IDs<br>Validated roster CSVs</span></li></ul></div>
+        <div class="stage st4 etl"><h3>Load</h3><ul><li class="node d1"><strong>Supabase Staging</strong><span>Owner-authorized intake<br>Validation and review</span></li><li class="node d2 human"><strong>Owner approval</strong><span>Authorize Core promotion</span></li><li class="node d3 core"><strong>Supabase Core</strong><span>Production data</span></li></ul></div>
+        <div class="stage st5"><h3>Application</h3><ul><li class="node e1 site"><strong>ScoreCardMAG</strong><span>Lovable front end<br>Reads from Supabase</span></li></ul></div>
+        <svg class="lines" viewBox="0 0 1296 620" aria-hidden="true"><path d="M220 211H260"/><path class="tip" d="M259 205l10 6-10 6z"/><path d="M220 361H260"/><path class="tip" d="M259 355l10 6-10 6z"/><path d="M220 540H260"/><path class="tip" d="M259 534l10 6-10 6z"/><path d="M489 211H513V361H489"/><path d="M513 286H529"/><path class="tip" d="M528 280l10 6-10 6z"/><path d="M489 540H529"/><path class="tip" d="M528 534l10 6-10 6z"/><path d="M758 286H782M758 540H782V221"/><path d="M782 221H798"/><path class="tip" d="M797 215l10 6-10 6z"/><path class="ok" d="M917 292V325"/><path class="tip okt" d="M911 324l6 10 6-10z"/><path class="ok" d="M917 432V465"/><path class="tip okt" d="M911 464l6 10 6-10z"/><path d="M1027 540H1067"/><path class="tip" d="M1066 534l10 6-10 6z"/></svg>
+      </div></div></div>
+      <ul class="key"><li class="ai">AI-powered extraction</li><li class="human">Human approval</li><li class="core">Production database</li></ul>
+    </section>
+
+    <section class="folio" aria-label="More of my work">
+      <a href="https://2dewenterprises.com/" target="_blank" rel="noopener"><img src="./images/portfolio-site.jpg" width="1089" height="572" loading="lazy" alt=""><span>2dewenterprises.com</span></a>
+      <p>This site covers my career at companies like Samsung and Verizon Business, plus some of my AI builds.</p>
+    </section>
+
+    <section id="tools" class="tools">
+      <div class="lead">
+        <div>
+          <h2>My top 5 tools for building with AI in 2026</h2>
+          <p>Some are AI tools. Others, like Supabase and GitHub, hold my AI builds together.</p>
+        </div>
+        <img src="./images/tami-headshot.jpg" width="560" height="683" loading="lazy" alt="Tami DeWeese in a black jacket">
+      </div>
+      <ol class="cards">
+        <li class=""><h3><span>1</span> ChatGPT and Codex</h3><p class="sub">My friendly IT guide behind every build</p><div class="story"><p>ChatGPT writes my Python and SQL. It also walks me through tools I’ve never used, step by step and often one screenshot at a time.</p><p>Once I’m comfortable with the plan, Codex takes action for me. I approve each step, so I can stop it if it’s heading the wrong way. Codex also runs my roster collection and other tasks on a schedule, so I don’t have to check manually.</p></div></li>
+        <li class=""><h3><span>2</span> Lovable</h3><p class="sub">From idea to working site</p><div class="story"><p>Free credits got me to try Lovable, and I was hooked. I’ve built several sites with it since.</p><p>For ScoreCardMAG, I made an early decision to use Lovable only as the front end and keep the data in my own Supabase account. As a beginner, I had to plan more, but now I can redesign the site, or even change platforms, without rebuilding my database. I learned to plan before I prompt, because credits go quickly when you don’t.</p></div></li>
+        <li class="wide"><h3><span>3</span> Supabase</h3><p class="sub">The database behind the scores</p><div class="story"><p>My first version loaded scores straight into tables. It proved the idea, but it wouldn’t scale, so I redesigned how the data moves for version 2.0. Score data lands in staging, where it’s validated and reviewed. Nothing reaches the production tables until I approve it.</p><p>Having clean, organized production tables makes deep analytics possible. I decide what I want to learn from the data, ChatGPT and Codex write the SQL, and I get answers much faster than I could in Excel. I’ve also learned that how a query is saved matters. A <strong>standard view</strong> runs fresh each time, so it’s always current. A <strong>materialized view</strong> stores the results, so it loads faster but has to be refreshed.</p><p>My biggest lesson was the value of data modeling: build a solid foundation first, then add features.</p></div></li>
+        <li class=""><h3><span>4</span> GitHub</h3><p class="sub">From safety net to everyday tool</p><div class="story"><p>Late one night, I deleted the wrong Lovable project. Because the code was synced to GitHub, my site was live again within an hour. That pushed me to learn how GitHub really works. Now I can change my app without spending Lovable credits, and this website is my newest lesson: it’s hosted free on GitHub Pages.</p><dl><div><dt>Branch</dt><dd>A separate copy where I can make changes safely</dd></div><div><dt>Commit</dt><dd>A saved snapshot of my changes</dd></div><div><dt>Push</dt><dd>Sends my commits up to GitHub</dd></div><div><dt>Pull request</dt><dd>A request to merge my changes, with a chance to review them first</dd></div></dl></div></li>
+        <li class=""><h3><span>5</span> Azure OCR</h3><p class="sub">For scans other tools couldn’t read</p><div class="story"><p>Some PDF score sheets arrive crooked and faint, and my initial attempts to pull scores from them let small errors through. A misplaced decimal is enough to ruin a score. At a Samsung alumni event, a former colleague suggested Azure. I’d assumed it was only for large enterprises, but I signed up as an individual, and setting up my storage account and access roles was easy.</p><p>With Azure’s Document Intelligence and Content Understanding tools, I can now extract text and tables from scanned score sheets using <strong>optical character recognition (OCR)</strong>. Digital PDFs don’t need it, so they go through a standard extraction step. Both end up in the same format and are validated before they reach Supabase.</p></div></li>
+      </ol>
+    </section>
+
+    <section id="nuggets" class="nuggets">
+      <h2>Tami’s AI Knowledge Nuggets</h2>
+      <p>Pick one up and have a read.</p>
+      <ul class="table">
+        <li><a class="mag" href="#issue-1" aria-label="Issue 1: I deleted the wrong website"><span class="cover white" aria-hidden="true"><span class="no"><span>Nuggets</span> Issue 1</span><span class="t">I deleted the wrong <span class="struck">website</span></span></span></a></li>
+        <li><a class="mag" href="#issue-2" aria-label="Issue 2: Your code is backed up. What about your data?"><span class="cover gray" aria-hidden="true"><span class="no"><span>Nuggets</span> Issue 2</span><span class="t t2">Your code is backed up</span><img class="stack s1" src="./images/issue-2.jpg" alt=""><img class="stack s2" src="./images/issue-2.jpg" alt=""><img class="stack s3" src="./images/issue-2.jpg" alt=""><span class="foot">What about your data?</span></span></a></li>
+        <li><a class="mag" href="#issue-3" aria-label="Issue 3: Automate the repetitive, even if you don’t code"><span class="cover dark" aria-hidden="true"><span class="no"><span>Nuggets</span> Issue 3</span><span class="t">Automate the<br>repetitive<br><span class="f1">repetitive</span><br><span class="f2">repetitive</span><br><span class="f3">repetitive</span></span></span></a></li>
+        <li><a class="mag" href="#issue-4" aria-label="Issue 4: Learn AI by building"><span class="cover photo" aria-hidden="true"><img class="full" src="./images/issue-4.jpg" alt=""><span class="t low">Learn AI by building</span><span class="no"><span>Nuggets</span> Issue 4</span></span></a></li>
+        <li><a class="mag" href="#issue-5" aria-label="Issue 5: When AI credits run low, curiosity takes over"><span class="cover white" aria-hidden="true"><span class="no"><span>Nuggets</span> Issue 5</span><span class="t">When <span class="g1">credits</span> <span class="g2">run</span> <span class="g3">low,</span><span class="wine">curiosity takes over</span></span></span></a></li>
+        <li><a class="mag" href="#issue-6" aria-label="Issue 6: Some things still need people"><span class="cover photo people" aria-hidden="true"><img class="full" src="./images/issue-6.jpg" alt=""><span class="t low small">Some things still need<span class="huge">people</span></span><span class="no"><span>Nuggets</span> Issue 6</span></span></a></li>
+        <li><a class="mag" href="#issue-7" aria-label="Issue 7: AI fluency beyond the chatbot"><span class="cover gray" aria-hidden="true"><span class="no"><span>Nuggets</span> Issue 7</span><span class="t t7">AI fluency beyond the</span><span class="box">chatbot</span></span></a></li>
+        <li><a class="mag" href="#issue-8" aria-label="Issue 8: Three AI terms, three sentences"><span class="cover dark" aria-hidden="true"><span class="no"><span>Nuggets</span> Issue 8</span><span class="t t8">Connector<br>Skill<br>Plugin</span><span class="foot">Three AI terms, three sentences</span></span></a></li>
+        <li><a class="mag" href="#issue-9" aria-label="Issue 9: Automated, AI-enabled, and agentic workflows"><span class="cover white" aria-hidden="true"><span class="no"><span>Nuggets</span> Issue 9</span><span class="t t9">Automated<svg viewBox="0 0 320 50"><path d="M4 25H312M300 14l12 11-12 11"/></svg>AI-enabled<svg viewBox="0 0 320 50"><path d="M4 25H312M300 14l12 11-12 11"/><circle cx="150" cy="25" r="13"/></svg>Agentic<svg viewBox="0 0 320 50"><path d="M4 25H90C150 25 175 4 150 4S115 46 160 46 175 6 215 12 230 25 312 25M300 14l12 11-12 11"/></svg></span></span></a></li>
+        <li><a class="mag" href="#issue-10" aria-label="Issue 10: “Plain static” turned out to be a good thing"><span class="cover dark" aria-hidden="true"><span class="no"><span>Nuggets</span> Issue 10</span><span class="t t10">Plain static</span><img class="gym" src="./images/gymnast.png" alt=""><svg class="board" viewBox="-22 -24 274 152"><rect x="-19" y="-21" width="268" height="146" fill="#14181b" stroke="#8b989e" stroke-width="4"/><g transform="translate(0 0)"><polygon points="8,0 52,0 44,9 16,9" class="off"/><polygon points="60,6 60,48 51,43 51,14" class="on"/><polygon points="60,56 60,98 51,90 51,61" class="on"/><polygon points="8,104 52,104 44,95 16,95" class="off"/><polygon points="0,56 0,98 9,90 9,61" class="off"/><polygon points="0,6 0,48 9,43 9,14" class="off"/><polygon points="9,52 16,47 44,47 51,52 44,57 16,57" class="off"/></g><g transform="translate(76 0)"><polygon points="8,0 52,0 44,9 16,9" class="on"/><polygon points="60,6 60,48 51,43 51,14" class="on"/><polygon points="60,56 60,98 51,90 51,61" class="on"/><polygon points="8,104 52,104 44,95 16,95" class="on"/><polygon points="0,56 0,98 9,90 9,61" class="on"/><polygon points="0,6 0,48 9,43 9,14" class="on"/><polygon points="9,52 16,47 44,47 51,52 44,57 16,57" class="off"/></g><rect x="149" y="93" width="11" height="11" class="on"/><g transform="translate(172 0)"><polygon points="8,0 52,0 44,9 16,9" class="on"/><polygon points="60,6 60,48 51,43 51,14" class="on"/><polygon points="60,56 60,98 51,90 51,61" class="on"/><polygon points="8,104 52,104 44,95 16,95" class="on"/><polygon points="0,56 0,98 9,90 9,61" class="on"/><polygon points="0,6 0,48 9,43 9,14" class="on"/><polygon points="9,52 16,47 44,47 51,52 44,57 16,57" class="off"/></g></svg></span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <img class="sign" src="./images/signature.svg" width="770" height="497" loading="lazy" alt="Tami">
+    <a class="connect" href="https://www.linkedin.com/in/tamideweese/" target="_blank" rel="noopener">Connect with me on LinkedIn</a>
+    <p>Yes, I built the site you’re reading. It’s my last AI project of 2026, made with Claude and GitHub Pages.</p>
+  </footer>
+
+  <!-- The full posts. Each opens when its magazine is chosen. -->
+  <dialog class="issue" id="issue-1" aria-labelledby="t1">
+    <article>
+      <div class="bar"><p><span>Knowledge Nuggets</span> Issue 1</p><a class="close" href="#nuggets">Close</a></div>
+      <h2 id="t1">I deleted the wrong website</h2>
+      <p><strong>Oh crap moment!</strong> I accidentally deleted a website I’d spent months building and refining!</p><p>During a late-night cleanup of my Lovable projects, I deleted the wrong one. My heart sank.</p><p>Then I remembered something I’d done months earlier. Last spring, I connected Lovable to GitHub because I wanted the flexibility to eventually move my website to another platform. I had no idea how valuable that decision would become.</p><p>And the setup was surprisingly simple:</p><ol><li>Create a FREE GitHub account.</li><li>In Lovable, navigate to Project Settings, then Git, then GitHub.</li><li>Authorize your GitHub account and click Connect.</li></ol><p>Lovable automatically creates a private GitHub repository (repo) and keeps your source code synchronized.</p><p>I set it and forgot it.</p><p>Fast forward to that awful night. With my code preserved in GitHub and ChatGPT helping me through the recovery, I had my website rebuilt and republished within an hour.</p><div class="nugget"><p>If you’re vibe coding, understand where your source code lives and make sure you have a recovery plan. GitHub offers free private repositories, so you don’t need a paid subscription to safeguard your code. Just remember that backing up your database is a separate set of steps.</p></div><p>Now for a personal challenge.</p><p>I’ve spent the past couple of years reinventing myself, building my AI fluency, and rediscovering the joy of learning through hands-on projects.</p><p>Sometimes I question whether what I’ve learned is too basic to be worth sharing. But what’s basic to one person might be exactly what someone else needs to learn.</p><p>My 2027 goal is to publish newsletters where I can go deeper on topics. But first, I’m starting small and challenging myself to share one practical AI knowledge nugget for 12 consecutive weeks.</p><p>My success metric? Consistency, not likes, comments, or impressions.</p>
+      <div class="ends"><a href="https://lnkd.in/p/gxkaC8KY" target="_blank" rel="noopener">View the original on LinkedIn</a><a class="next" href="#issue-2">Next: Issue 2</a></div>
+    </article>
+  </dialog>
+  <dialog class="issue" id="issue-2" aria-labelledby="t2">
+    <article>
+      <div class="bar"><p><span>Knowledge Nuggets</span> Issue 2</p><a class="close" href="#nuggets">Close</a></div>
+      <h2 id="t2">Your code is backed up. What about your data?</h2>
+      <p>Last week, I shared how GitHub saved me after accidentally deleting my Lovable website. Lovable has since introduced a project recovery feature, but my experience taught me something important: Protecting my code and protecting my data are two different things!</p><p>In the workplace, we’re trained to have backup plans, prepare workarounds, and test disaster recovery plans. Why not apply that same thinking to AI-built projects, even when experimenting?</p><p>When I built ScoreCardMAG, I chose to connect my Lovable project directly to Supabase rather than use Lovable Cloud. I wanted flexibility to move platforms without moving my database.</p><p>Supabase’s FREE tier provided the database capabilities I needed for my MVP. Using ChatGPT for planning and guidance, and Codex for scripting and automation, I’ve managed thousands of records and run SQL queries directly in Supabase without consuming Lovable AI credits.</p><p>My realization: Having an independent database doesn’t mean it’s backed up!</p><div class="nugget"><p>Free tools can be powerful, but make intentional decisions about your architecture.</p><ul class="points"><li><strong>Think ahead</strong><span>Consider both immediate MVP needs and long-term goals.</span></li><li><strong>Protect your work</strong><span>Back up your code AND database. Test your recovery process.</span></li><li><strong>Preserve flexibility</strong><span>Understand vendor lock-in before choosing convenience.</span></li></ul></div><p>Sharing practical lessons from building with AI.</p>
+      <div class="ends"><a href="https://lnkd.in/p/g8VmeF84" target="_blank" rel="noopener">View the original on LinkedIn</a><a class="next" href="#issue-3">Next: Issue 3</a></div>
+    </article>
+  </dialog>
+  <dialog class="issue" id="issue-3" aria-labelledby="t3">
+    <article>
+      <div class="bar"><p><span>Knowledge Nuggets</span> Issue 3</p><a class="close" href="#nuggets">Close</a></div>
+      <h2 id="t3">Automate the repetitive, even if you don’t code</h2>
+      <p>Throughout my business career, I’ve heard techies talk about their use of the Command Line Interface (CLI). I assumed it was for programmers and developers, not me. I didn’t know how to use it as a productivity tool.</p><p>Fast forward to now where I’m constantly experimenting and building my AI proficiency. I’m often juggling multiple Codex projects and hitting usage limits. Rather than having Codex execute all the tasks, I’ve learned to use PowerShell to complete simple, repeated tasks at scale.</p><div class="nugget"><p>Turn a manual procedure into a reusable set of instructions by using ChatGPT and PowerShell together. Here’s my simple use case:</p><ul><li>Needed to download many PDFs into a specific folder</li><li>Didn’t want to click the URL, manually download each file 1 at a time, save to folder, repeat…</li><li>Asked ChatGPT to create a PowerShell script, provided the website URL, which files to download, and my destination folder</li><li>Reviewed the script before copying it into PowerShell and executing it</li><li>All the files were immediately downloaded into my folder</li></ul></div><p>This was so quick and easy to execute!</p><p>My AI literacy continues to advance through hands-on building. Sharing personal learnings is my way of encouraging others to explore how AI can help them.</p>
+      <div class="ends"><a href="https://lnkd.in/p/gqkYybZX" target="_blank" rel="noopener">View the original on LinkedIn</a><a class="next" href="#issue-4">Next: Issue 4</a></div>
+    </article>
+  </dialog>
+  <dialog class="issue" id="issue-4" aria-labelledby="t4">
+    <article>
+      <div class="bar"><p><span>Knowledge Nuggets</span> Issue 4</p><a class="close" href="#nuggets">Close</a></div>
+      <h2 id="t4">Learn AI by building</h2>
+      <p>A while back, I received free credits to experiment with Lovable. I got hooked!</p><p>I’ve since built my ScoreCardMAG website using Lovable, and I continue to be amazed by what I’m learning and creating without being a programmer.</p><p>Lovable just announced SheBuilds: Learning Edition, a virtual opportunity for women to get hands-on with AI and software creation. The program includes a week of learning sessions, optional peer groups, and credits to experiment and build something useful.</p><p>I applied because I want to continue expanding my knowledge of the Lovable platform, learn from others, and explore new ideas.</p><div class="nugget"><p>One of the best ways to build AI proficiency is through hands-on experimentation. You don’t need to know how to code or have a big project in mind. Start with an idea and learn as you build!</p></div>
+      <div class="ends"><a href="https://lnkd.in/p/gfexrEty" target="_blank" rel="noopener">View the original on LinkedIn</a><a class="next" href="#issue-5">Next: Issue 5</a></div>
+    </article>
+  </dialog>
+  <dialog class="issue" id="issue-5" aria-labelledby="t5">
+    <article>
+      <div class="bar"><p><span>Knowledge Nuggets</span> Issue 5</p><a class="close" href="#nuggets">Close</a></div>
+      <h2 id="t5">When AI credits run low, curiosity takes over</h2>
+      <p>While expanding ScoreCardMAG 2.0, I nearly ran out of Lovable credits. Too impatient to wait until next month, I tried another approach.</p><p>I’d used GitHub for backup, but this time I created a branch, made code changes, committed them, opened a pull request, and merged into main.</p><p>I was proud of myself for even trying and shocked when it actually worked. This was personally exhilarating in the nerdiest of ways! 😊</p><div class="nugget"><p>GitHub is more than a backup. It also lets you manage code changes outside your AI development platform.</p><ul class="flow"><li><strong>Branch</strong><span>Make changes without affecting main.</span></li><li><strong>Commit</strong><span>Save a tracked snapshot.</span></li><li><strong>Pull Request</strong><span>Review changes before merging.</span></li><li><strong>Merge</strong><span>Bring changes into main.</span></li><li><strong>Publish</strong><span>Deploy changes to your live website.</span></li></ul></div><p>Meanwhile, I was accepted into Lovable’s SheBuilds program, receiving 150 credits to learn, experiment, and connect with women around the world. I’m floored by the creativity and ideas being shared!</p><p>I share my learnings in public hoping others will push beyond their comfort zones.</p>
+      <div class="ends"><a href="https://lnkd.in/p/gPnHB5Jb" target="_blank" rel="noopener">View the original on LinkedIn</a><a class="next" href="#issue-6">Next: Issue 6</a></div>
+    </article>
+  </dialog>
+  <dialog class="issue" id="issue-6" aria-labelledby="t6">
+    <article>
+      <div class="bar"><p><span>Knowledge Nuggets</span> Issue 6</p><a class="close" href="#nuggets">Close</a></div>
+      <h2 id="t6">Some things still need people</h2>
+      <p>Last night, our XSamsung DFW community gathered for our annual happy hour. What a fun evening reconnecting with former colleagues, making new connections, and sharing stories!</p><p>To XSamsung alumni everywhere, especially those navigating recent career transitions, our professional community extends well beyond our time at Samsung. Stay connected!</p><p>This week, I’ve been working with OCR (Optical Character Recognition) to extract info from PDFs for my web app. Imperfect source documents can produce inaccurate results.</p><p>My challenge is building an automated workflow to catch errors and minimize manual intervention. I’m working on the ~10% of results the initial process isn’t getting right.</p><div class="nugget"><p>AI automation isn’t just about completing a task. It’s about ensuring the output can be trusted and identifying when it’s not.</p><ul class="points"><li><strong>Organize</strong><span>Establish clear procedures, rules, and boundaries.</span></li><li><strong>Validate</strong><span>Build automated checks to identify errors.</span></li><li><strong>Manage exceptions</strong><span>Flag questionable results for review.</span></li><li><strong>Improve</strong><span>Use identified errors to refine the workflow.</span></li></ul></div><p>AI can accelerate the work, but human judgment remains essential. And whether we’re building technology or professional relationships, there’s still no substitute for people!</p>
+      <div class="ends"><a href="https://lnkd.in/p/dtGHcN5t" target="_blank" rel="noopener">View the original on LinkedIn</a><a class="next" href="#issue-7">Next: Issue 7</a></div>
+    </article>
+  </dialog>
+  <dialog class="issue" id="issue-7" aria-labelledby="t7">
+    <article>
+      <div class="bar"><p><span>Knowledge Nuggets</span> Issue 7</p><a class="close" href="#nuggets">Close</a></div>
+      <h2 id="t7">AI fluency beyond the chatbot</h2>
+      <p>GenAI has quickly evolved from the shiny new object to an increasingly important business tool. AI literacy is becoming table stakes, and technical fluency matters beyond engineering roles.</p><p>For business leaders, understanding these technologies enables more meaningful conversations with technology developers and better strategic decisions.</p><p>This week, I signed up for an Azure free account with $200 in credits. Heck ya! I’m experimenting with Azure’s Document Intelligence and Content Understanding to extract data from PDFs using OCR (Optical Character Recognition).</p><p>OCR is tricky. I haven’t found an off-the-shelf solution that meets my accuracy requirements. I’m exploring how pre-processing, post-processing, and validation can work together to improve results.</p><p>I’ll do a happy dance once I can automate those remaining parsing errors! 😊</p><div class="nugget"><p>AI fluency isn’t just knowing which tools exist. It’s understanding their capabilities, limitations, and how to combine them to solve real business problems.</p></div><p>Start small: Choose a task you know well, where automation can save time and you can easily recognize errors. Test, evaluate, and refine the results. As your confidence grows, tackle more complex challenges.</p>
+      <div class="ends"><a href="https://lnkd.in/p/gpq9Tg3i" target="_blank" rel="noopener">View the original on LinkedIn</a><a class="next" href="#issue-8">Next: Issue 8</a></div>
+    </article>
+  </dialog>
+  <dialog class="issue" id="issue-8" aria-labelledby="t8">
+    <article>
+      <div class="bar"><p><span>Knowledge Nuggets</span> Issue 8</p><a class="close" href="#nuggets">Close</a></div>
+      <h2 id="t8">Three AI terms, three sentences</h2>
+      <p>The clearest explanation I’ve heard this year.</p><p>I use connectors, skills, and plugins in my builds. Last night at the DallasAI Claude for Business Workshop, Babar’s plain-language framing sharpened how I’ll explain them to others.</p><div class="nugget"><p>The building blocks behind AI that does real work</p><ul class="terms"><li><strong>Connector</strong><span>Links AI to systems outside it like email, files, or databases (MCP is one type).</span></li><li><strong>Skill</strong><span>A sequence of instructions you save once, so you stop repeating the same prompt.</span></li><li><strong>Plugin</strong><span>A bundle of skills packaged for convenience.</span></li></ul></div><p>If we can explain the tools this simply, we’ll see more adoption beyond just the chatbot.</p><p>Last night’s session was full of early Christmas gifts! Attendees got a free month of Claude Max. And the other announcement I loved: The Mark Cuban AI Foundation is offering a free, week-long, hands-on Agentic AI Academy welcoming professionals age 50+. Only 30 seats. I registered right away, and I’m hoping I get picked!</p>
+      <div class="ends"><a href="https://lnkd.in/p/gB-FC7QS" target="_blank" rel="noopener">View the original on LinkedIn</a><a class="next" href="#issue-9">Next: Issue 9</a></div>
+    </article>
+  </dialog>
+  <dialog class="issue" id="issue-9" aria-labelledby="t9">
+    <article>
+      <div class="bar"><p><span>Knowledge Nuggets</span> Issue 9</p><a class="close" href="#nuggets">Close</a></div>
+      <h2 id="t9">Automated, AI-enabled, and agentic workflows</h2>
+      <p>One of the ways I’ve used GenAI this year is to help write Python scripts. I’ve built an automated workflow that extracts, parses and transforms data from PDFs. Python orchestrates the predefined steps, and I’m leveraging Azure’s AI-powered OCR for files that need it.</p><div class="nugget"><p>How I differentiate the workflows</p><ul class="lanes"><li><svg viewBox="0 0 320 50"><path d="M4 25H312M300 14l12 11-12 11"/></svg><strong>Automated workflow</strong><span>Software follows predefined steps and decision rules. For example, extracting data from a digital PDF and saving it as a CSV file.</span></li><li><svg viewBox="0 0 320 50"><path d="M4 25H312M300 14l12 11-12 11"/><circle cx="150" cy="25" r="13"/></svg><strong>AI-enabled workflow</strong><span>AI performs a specific task within the process. For example, using AI-powered OCR to read a scanned PDF.</span></li><li><svg viewBox="0 0 320 50"><path d="M4 25H90C150 25 175 4 150 4S115 46 160 46 175 6 215 12 230 25 312 25M300 14l12 11-12 11"/></svg><strong>Agentic workflow</strong><span>AI evaluates a situation and determines what action to take next within established boundaries. For example, assessing an extraction error, selecting an alternative method, retrying, and checking the results.</span></li></ul></div><p>An automated workflow can incorporate AI without being agentic. The key distinction is whether AI determines the next steps or software follows predefined decision rules.</p><p>Part of my learning involves manually stepping through processes to see the results and figure out what adjustments are needed.</p><p>Admittedly, I get a strange satisfaction copying the command to run my Python script, pressing Ctrl+V in PowerShell, and seeing the expected result! 😊</p>
+      <div class="ends"><a href="https://lnkd.in/p/g4wBRkNj" target="_blank" rel="noopener">View the original on LinkedIn</a><a class="next" href="#issue-10">Next: Issue 10</a></div>
+    </article>
+  </dialog>
+  <dialog class="issue" id="issue-10" aria-labelledby="t10">
+    <article>
+      <div class="bar"><p><span>Knowledge Nuggets</span> Issue 10</p><a class="close" href="#nuggets">Close</a></div>
+      <h2 id="t10">“Plain static” turned out to be a good thing</h2>
+      <p>I’m still making the most of my free month of Claude Max. This week, my goal was to build a website with Claude, put it on GitHub and host it for free.</p><p>When my site was described as “plain static HTML, CSS and JavaScript,” it kind of offended me at first. But when researching free hosting options, I learned that “plain static” made my site a great fit for GitHub Pages.</p><div class="nugget"><p>A website doesn’t always need a paid hosting service. If it’s built with static HTML, CSS and JavaScript, GitHub Pages may be all you need. Here’s how I launched mine:</p><ul class="flow"><li><strong>Plan</strong><span>Shared my content with Claude and agreed on the design before it built anything.</span></li><li><strong>Build</strong><span>Reviewed and approved the website Claude built, then downloaded the files.</span></li><li><strong>Create a repo</strong><span>Created a public GitHub repository and uploaded the unzipped website files.</span></li><li><strong>Launch</strong><span>In the GitHub repo, went to Settings &gt; Pages, selected Deploy from a branch, chose main and / (root), then clicked Save. Minutes later, my site was live!</span></li></ul></div><p>Coming in 2027: I’m going deeper with Remy, with the goal of earning its AI Engineer Certification!</p><p>Enjoy your holidays!</p>
+      <div class="ends"><a href="https://lnkd.in/p/g__WYcjb" target="_blank" rel="noopener">View the original on LinkedIn</a></div>
+    </article>
+  </dialog>
+</body>
+</html>

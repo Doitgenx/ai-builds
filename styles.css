@@ -172,8 +172,9 @@ a.mag:hover, a.mag:focus-visible { transform: translateY(-3%) rotate(0deg) scale
 .t9 svg { display: block; width: 83.97cqw; margin-bottom: 2.56cqw; }
 .t9 svg, .lanes svg { fill: none; stroke: var(--wine); stroke-width: 3.4; }
 .t9 circle, .lanes circle { fill: var(--wine); stroke: none; }
-.gym { position: absolute; left: 15.38cqw; top: 14.10cqw; width: 69.23cqw; }
-.board { position: absolute; left: 18.59cqw; bottom: 13.46cqw; width: 62.82cqw; }
+.t10 { top: 19.87cqw; right: 0; font-size: 17.63cqw; white-space: nowrap; }
+.gym { position: absolute; left: 22.12cqw; top: 39.10cqw; width: 56.09cqw; }
+.board { position: absolute; left: 27.88cqw; bottom: 6.09cqw; width: 43.91cqw; }
 .on { fill: #ff5a4a; } .off { fill: #262d32; }
 
 /* A post, opened */
@@ -261,6 +262,7 @@ footer p { margin-top: 2.6rem; color: var(--muted); font-size: 1rem; }
   .table li { width: 103%; }
   .nugget { padding: 1.3rem 1.2rem; }
   .nugget > p { font-size: 1.4rem; }
+  .bar { font-size: 1.15rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
